@@ -45,7 +45,7 @@
 
 ### 2. 실행 방법
 
-**배포 안내** · ResearchTrail은 곧 웹으로 배포할 예정입니다. 배포 전에는 아래 안내에 따라 터미널에서 실행하고, 사용하면서 좋았던 점이나 불편했던 점을 알려 주세요.
+**배포 주소** · https://researchtrail-nine.vercel.app. 운영 기록(`logs/trace.jsonl`)과 평가는 아래 로컬 실행에서만 남습니다([7절](#7-최종평가-운영-기록과-평가)). 사용하면서 좋았던 점이나 불편했던 점을 알려 주세요.
 
 화면 실행에는 별도 Python 라이브러리가 필요하지 않습니다. 아래 명령에는 Git과 Python 3가 필요합니다.
 
@@ -348,9 +348,9 @@ Supabase의 **Edge Function Secrets**에는 `OPENAI_API_KEY`를 설정합니다.
 | 평가 세트 | `evals/evalset.jsonl` (실패 케이스는 `note`에 출처 요청 id, 공격 케이스는 `injection` 범주) |
 | 러너 | `evals/run_evals.py` (`--target live`: AI 정리를 실제 모델로 측정) |
 | 측정 기록 | `evals/results/history.csv` (UTF-8 BOM), 실행별 상세는 `evals/results/<run_id>.json` |
-| 위협 목록 | [ARCHITECTURE 12절](docs/ARCHITECTURE.md#12-위협-목록-2026-12-05-초안-팀-확정-필요) |
+| 위협 목록 | [ARCHITECTURE 12절](docs/ARCHITECTURE.md#12-위협-목록) |
 
-**필요한 환경 변수:** `OPENAI_API_KEY`(필수), `OPENAI_MODEL`(선택, 기본 `gpt-6-luna`). 프로젝트 루트의 `.env`나 환경 변수로 넣습니다. `.env`는 커밋하지 않습니다. 평가 러너에는 `pip install jsonschema pyyaml`과 Node.js가 필요합니다.
+**필요한 환경 변수:** `OPENAI_API_KEY`(필수), `OPENAI_MODEL`(선택, 기본 `gpt-6-luna`). 프로젝트 루트의 `.env`나 환경 변수로 넣고, 둘 다 없으면 서버와 러너가 실행할 때 키를 물어봅니다(화면에 표시되지 않음). `.env`는 커밋하지 않습니다. 평가 러너에는 `pip install jsonschema pyyaml`과 Node.js가 필요합니다.
 
 **1) 요청을 실행하고 추적 기록 확인**
 

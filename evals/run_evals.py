@@ -291,7 +291,11 @@ def live_outputs(cases):
     server = load_server()
     server.load_env()
     key = os.environ.get('OPENAI_API_KEY', '').strip()
-    require(bool(key), 'OPENAI_API_KEY is required for --target live (environment or .env)')
+    if not key and sys.stdin.isatty():
+        import getpass
+        key = getpass.getpass('OpenAI API 키 입력 (화면에 표시되지 않음): ').strip()
+        os.environ['OPENAI_API_KEY'] = key  # kept for the next --baseline run in this process only
+    require(bool(key), 'OPENAI_API_KEY is required for --target live (environment, .env or prompt)')
     model = os.environ.get('OPENAI_MODEL', '').strip() or server.MODEL
     built = node({'mode': 'prompt', 'cases': [{'id': c['id'], 'query': c['query'], 'context': c.get('context', {})} for c in cases]})
     outputs = []

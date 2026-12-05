@@ -1,0 +1,2 @@
+# Each teammate appends request lines; keep both sides when merging.
+logs/trace.jsonl merge=union

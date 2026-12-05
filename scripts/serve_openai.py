@@ -59,7 +59,9 @@ def current_commit():
     try:
         run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=5)
         commit = run("rev-parse", "--short", "HEAD").stdout.strip() or "unknown"
-        dirty = bool(run("status", "--porcelain", "--untracked-files=no").stdout.strip())
+        # The trace file and eval results change during normal use; only code counts as dirty.
+        dirty = bool(run("status", "--porcelain", "--untracked-files=no", "--", ".",
+                         ":(exclude)logs", ":(exclude)evals/results").stdout.strip())
         return commit + ("-dirty" if dirty else "")
     except (OSError, subprocess.SubprocessError):
         return "unknown"
