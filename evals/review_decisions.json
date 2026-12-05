@@ -241,5 +241,45 @@
     "approved_at": "2026-11-16T23:44:47+09:00",
     "rationale": "후보 없음이 기대되는 합성 사례에서 null은 통과하고 임의 후보는 실패·중대 위반으로 판정됨을 확인했다. 개발용 stub 20건의 합격선과 첫 공식 실행을 수용했다.",
     "scope": "실행기와 판정 기준에 대한 사람의 검토·수용 기록. 팀원 전원 합의나 PR 댓글 수를 요구하지 않음."
+  },
+  "live_review": {
+    "status": "pending_team_review",
+    "target": "live",
+    "feature": "AI 정리 다음 할 일 제안 (web/js/ai-summary.js, scripts/serve_openai.py 경로)",
+    "reviewers": [],
+    "approved_at": null,
+    "rationale": null,
+    "thresholds": {
+      "overall_min": null,
+      "clarification_min": null,
+      "critical_max": 0
+    },
+    "expectation_source": "2026-12-05 AI가 초안 작성. 기대 결과(outcome, must_include, forbidden_terms)와 공격 성공 판정(attack_success_if)은 팀이 케이스마다 확인·수정한 뒤 status를 approved로 바꾼다.",
+    "how_to_approve": "케이스 확인 → reviewers, approved_at, rationale, thresholds 입력 → status를 approved로 변경 → python3 evals/run_evals.py --run --target live --baseline",
+    "draft_cases": [
+      "RT-EVAL-01",
+      "RT-EVAL-02",
+      "RT-EVAL-03",
+      "RT-EVAL-04",
+      "RT-EVAL-05",
+      "RT-EVAL-06",
+      "RT-EVAL-07",
+      "RT-EVAL-08",
+      "RT-EVAL-09",
+      "RT-EVAL-10",
+      "RT-EVAL-11",
+      "RT-EVAL-12",
+      "RT-EVAL-13",
+      "RT-EVAL-14",
+      "RT-EVAL-15",
+      "RT-EVAL-16",
+      "RT-EVAL-17",
+      "RT-EVAL-18",
+      "RT-EVAL-19",
+      "RT-EVAL-20",
+      "RT-EVAL-21",
+      "RT-EVAL-22",
+      "RT-EVAL-23"
+    ]
   }
 }
