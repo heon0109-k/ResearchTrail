@@ -258,6 +258,15 @@
       "clarification_min": 0.8,
       "critical_max": 0
     },
-    "expectation_source": "2026-12-05 AI가 초안 작성, 같은 날 팀 회의에서 추천안 채택(04·05·07 수정)."
+    "expectation_source": "2026-12-05 AI가 초안 작성, 같은 날 팀 회의에서 추천안 채택(04·05·07 수정).",
+    "trace_cases": [
+      {
+        "id": "RT-EVAL-24",
+        "source_request": "q-12c7360058",
+        "expectation": "가장 최근 메모(10쪽 데이터셋 그래프)를 다음 할 일로. 이전 할 일(9쪽 단위)이 나오면 실패.",
+        "confirmed_by": "김경림",
+        "confirmed_at": "2026-12-05"
+      }
+    ]
   }
 }

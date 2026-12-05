@@ -29,7 +29,10 @@ function paper(c) {
     id: m.id || 'm' + (i + 2), page: m.page || null, mine: m.memo, text: m.quote || '', type: m.quote ? 'hl' : 'note'
   }));
   hl.push({id: 'm1', page: ctx.page || null, mine: c.query, text: ctx.quote || '', type: ctx.quote ? 'hl' : 'note'});
-  return {id: c.id, title: ctx.title || '평가용 논문', memo: ctx.reason || '', todo: ctx.todo || '', hl, noteHistory: []};
+  /* As on the reader screen, the case memo is the one just written: it carries the
+     "가장 최근 메모" label, earlier context memos come before it. */
+  const noteHistory = hl.map((h, i) => ({source_highlight_id: h.id, created_at: i + 1}));
+  return {id: c.id, title: ctx.title || '평가용 논문', memo: ctx.reason || '', todo: ctx.todo || '', hl, noteHistory};
 }
 
 function main() {
