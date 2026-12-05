@@ -137,6 +137,51 @@ class OpenAIServerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             server_module.response_envelope({"status": "incomplete", "output": []})
 
+    def test_each_ai_request_appends_one_trace_line_without_secrets(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "logs/trace.jsonl"
+            self.server.trace = server_module.TraceWriter(path)
+            self.server.commit = "abc1234"
+            output = {"done": [], "open": [], "next": {"text": "4쪽 다시 읽기", "sources": ["m1"]}}
+            response = {"status": "completed", "usage": {"input_tokens": 10, "output_tokens": 5},
+                        "output": [{"content": [{"type": "output_text", "text": json.dumps(output)}]}]}
+            schema = {"done": {"type": "ARRAY", "items": {"type": "STRING"}},
+                      "open": {"type": "ARRAY", "items": {"type": "STRING"}},
+                      "next": {"type": "STRING"}}
+            with patch.object(server_module, "urlopen", return_value=Reply(response)):
+                self.request("/api/openai/models/gpt-6-luna:generateContent", self.body(schema))
+            error = HTTPError("https://api.openai.com/v1/responses", 429, "test-key-only", {}, None)
+            with patch.object(server_module, "urlopen", side_effect=error):
+                with self.assertRaises(HTTPError):
+                    self.request("/api/openai/models/gpt-6-luna:generateContent",
+                                 self.body({"answer": {"type": "STRING"}, "evidence": {"type": "STRING"}}))
+            with self.assertRaises(HTTPError):
+                self.request("/api/openai/models/gpt-6-luna:generateContent", {})
+            text = path.read_text(encoding="utf-8")
+            rows = [json.loads(line) for line in text.splitlines()]
+        self.assertEqual(len(rows), 3)
+        self.assertNotIn("test-key-only", text)
+        self.assertNotIn("Bearer", text)
+        ok, limited, invalid = rows
+        for row in rows:
+            self.assertEqual(set(row), {"request_id", "ts", "feature", "input", "steps", "output", "outcome",
+                                        "commit", "model", "prompt_version", "latency_ms", "error"})
+            self.assertEqual(row["commit"], "abc1234")
+            self.assertIsInstance(row["latency_ms"], int)
+        self.assertEqual(len({row["request_id"] for row in rows}), 3)
+        self.assertEqual((ok["feature"], ok["outcome"], ok["error"]), ("ai_summary", "answered", None))
+        self.assertEqual(ok["input"]["prompt"], "Test prompt")
+        self.assertEqual(json.loads(ok["output"]), output)
+        self.assertEqual([s["step"] for s in ok["steps"]], ["validate_request", "upstream_call", "parse_response"])
+        self.assertTrue(ok["prompt_version"].startswith("web/js/ai-summary.js "))
+        self.assertEqual((limited["feature"], limited["outcome"]), ("ask", "error"))
+        self.assertEqual(limited["error"], {"status": 429, "code": "upstream_http_429"})
+        self.assertEqual(invalid["error"]["code"], "invalid_request")
+
+    def test_server_without_trace_path_writes_nothing(self):
+        self.assertIsNone(self.server.trace)
+
 
 if __name__ == "__main__":
     unittest.main()

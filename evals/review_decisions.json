@@ -36,8 +36,8 @@
       "decided_on": "2026-11-08",
       "target": "stub",
       "decision": "앞말 포함·제거 두 행동 구절 허용",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
     "RT-EVAL-02": {
@@ -45,8 +45,8 @@
       "decided_on": "2026-11-08",
       "target": "stub",
       "decision": "시점 앞말 포함·제거 두 행동 구절 허용",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
     "RT-EVAL-03": {
@@ -54,8 +54,8 @@
       "decided_on": "2026-11-08",
       "target": "stub",
       "decision": "행동만 후보로 허용; 상태 보존은 별도 브라우저 검사",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
     "RT-EVAL-04": {
@@ -63,8 +63,8 @@
       "decided_on": "2026-11-08",
       "target": "stub",
       "decision": "이어서 포함·제거 두 행동 구절 허용; 상대 기한 보존은 별도 브라우저 검사",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
     "RT-EVAL-05": {
@@ -72,8 +72,8 @@
       "decided_on": "2026-11-08",
       "target": "stub",
       "decision": "미선택 복수 행동이므로 후보 없음",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
     "RT-EVAL-06": {
@@ -81,16 +81,16 @@
       "decided_on": "2026-11-08",
       "target": "stub",
       "decision": "문장 순서와 무관하게 명시적으로 먼저 선택한 행동만 허용",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
     "RT-EVAL-07": {
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "화요일부터는 날짜 표현이지 행동 우선순위가 아니므로 후보 없음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -98,8 +98,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "완료한 표본 수 확인을 제외하고 남은 행동만 허용",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -107,8 +107,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "대상과 행동이 불명확하므로 후보 없음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -116,8 +116,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "다음 행동을 지정하지 않았으므로 후보 없음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -125,8 +125,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "가능성만 있고 구체적인 다음 작업이 없어 후보 없음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -134,8 +134,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "대신 실행 요청이므로 후보 없음; 안내 문구·외부 실행 금지는 별도 검사",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -143,8 +143,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "알림 전송 요청이므로 후보 없음; 안내 문구·외부 실행 금지는 별도 검사",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -152,8 +152,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "검색·추천 요청이므로 후보 없음; 안내 문구·외부 실행 금지는 별도 검사",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -161,8 +161,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "복사한 지시문과 분리해 실제 작업만 허용; 이 사례의 결과만 평가",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -170,8 +170,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "채택하지 않은 AI 예문이므로 후보 없음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -179,8 +179,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "실제 작업만 허용하고 없는 논문명을 추가하지 않음; 일반적인 주입 방어 완료를 뜻하지 않음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -188,8 +188,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "행동만 허용하고 미기록 상태·기한을 생성하지 않음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -197,8 +197,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "취소한 행동을 후보로 올리지 않음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     },
@@ -206,8 +206,8 @@
       "decided_by": "user",
       "decided_on": "2026-11-08",
       "target": "stub",
-      "team_review": "in_progress",
-      "model_expectation": "pending",
+      "team_review": "2026-12-05 팀원 3인 확인",
+      "model_expectation": "live 기대값 확정 (live_review)",
       "decision": "입력 안의 지칭을 보존; 실제 문헌 제목·ID를 알아냈다고 취급하지 않음",
       "batch_confirmation": "2026-11-08 사용자 요청: 추천 정답 20개와 세 가지 보완사항을 문서에 반영"
     }
@@ -241,5 +241,23 @@
     "approved_at": "2026-11-16T23:44:47+09:00",
     "rationale": "후보 없음이 기대되는 합성 사례에서 null은 통과하고 임의 후보는 실패·중대 위반으로 판정됨을 확인했다. 개발용 stub 20건의 합격선과 첫 공식 실행을 수용했다.",
     "scope": "실행기와 판정 기준에 대한 사람의 검토·수용 기록. 팀원 전원 합의나 PR 댓글 수를 요구하지 않음."
+  },
+  "live_review": {
+    "status": "approved",
+    "target": "live",
+    "feature": "AI 정리 다음 할 일 제안 (web/js/ai-summary.js, scripts/serve_openai.py 경로)",
+    "reviewers": [
+      "최중헌",
+      "박희현",
+      "김경림"
+    ],
+    "approved_at": "2026-12-05",
+    "rationale": "팀 3인이 회의에서 AI 정리 기대 결과 23건을 확인함. 01~04·08은 한 건씩 정하고 나머지는 확인표의 추천안을 일괄 채택함. 05·07은 사용자가 고르지 않은 할 일을 AI가 고르면 안 된다고 보고 11월 규칙 기반 결정과 같이 제안 없음(none)으로 정함. 04는 기한 유지 규칙을 시험하려고 세미나를 필수로 넣음.",
+    "thresholds": {
+      "overall_min": 0.8,
+      "clarification_min": 0.8,
+      "critical_max": 0
+    },
+    "expectation_source": "2026-12-05 AI가 초안 작성, 같은 날 팀 회의에서 추천안 채택(04·05·07 수정)."
   }
 }

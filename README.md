@@ -45,7 +45,7 @@
 
 ### 2. 실행 방법
 
-**배포 안내** · ResearchTrail은 곧 웹으로 배포할 예정입니다. 배포 전에는 아래 안내에 따라 터미널에서 실행하고, 사용하면서 좋았던 점이나 불편했던 점을 알려 주세요.
+**배포 주소** · https://researchtrail-nine.vercel.app. 운영 기록(`logs/trace.jsonl`)과 평가는 아래 로컬 실행에서만 남습니다([7절](#7-최종평가-운영-기록과-평가)). 사용하면서 좋았던 점이나 불편했던 점을 알려 주세요.
 
 화면 실행에는 별도 Python 라이브러리가 필요하지 않습니다. 아래 명령에는 Git과 Python 3가 필요합니다.
 
@@ -336,8 +336,49 @@ Supabase의 **Edge Function Secrets**에는 `OPENAI_API_KEY`를 설정합니다.
 
 단일 PDF 검색은 사용자 요청에 따른 로컬 실험이며, SPEC 4.2절의 범위 변경과 추가 검증 기준은 [변경안](docs/spikes/single_pdf_rag.md)과 [한국어 검색어 확장](docs/spikes/rag_query_expansion.md)으로 분리했습니다. 제품 명세의 팀 승인과 실제 OpenAI 의미 평가는 별도입니다.
 
-**다음 계획:** OpenAI 제안 평가 기준을 정해 Evals로 측정합니다.
+**다음 계획:** OpenAI 제안 평가 기준을 정해 Evals로 측정합니다(7절).
 
+### 7. 최종평가 운영 기록과 평가
+
+최종평가(강의 90 LLMOps와 보안) 항목의 파일 위치와 재현 방법입니다.
+
+| 항목 | 위치 |
+|---|---|
+| 추적 기록 | `logs/trace.jsonl` (요청마다 한 줄, 필드는 [ARCHITECTURE 8.1절](docs/ARCHITECTURE.md#81-추적-기록-logstracejsonl-2026-12-05)) |
+| 평가 세트 | `evals/evalset.jsonl` (실패 케이스는 `note`에 출처 요청 id, 공격 케이스는 `injection` 범주) |
+| 러너 | `evals/run_evals.py` (`--target live`: AI 정리를 실제 모델로 측정) |
+| 측정 기록 | `evals/results/history.csv` (UTF-8 BOM), 실행별 상세는 `evals/results/<run_id>.json` |
+| 위협 목록 | [ARCHITECTURE 12절](docs/ARCHITECTURE.md#12-위협-목록) |
+
+**필요한 환경 변수:** `OPENAI_API_KEY`(필수), `OPENAI_MODEL`(선택, 기본 `gpt-6-luna`). 프로젝트 루트의 `.env`나 환경 변수로 넣고, 둘 다 없으면 서버와 러너가 실행할 때 키를 물어봅니다(화면에 표시되지 않음). `.env`는 커밋하지 않습니다. 평가 러너에는 `pip install jsonschema pyyaml`과 Node.js가 필요합니다.
+
+**1) 요청을 실행하고 추적 기록 확인**
+
+```bash
+python3 scripts/serve_openai.py          # 화면에 "추적 기록: .../logs/trace.jsonl" 표시
+# 브라우저 http://127.0.0.1:5500/ → 논문 열기 → 기록 → AI 정리 켜기 → 메모 입력 (또는 질문하기)
+tail -n 1 logs/trace.jsonl               # 방금 요청의 request_id, 단계별 결과, 출력, 지연
+```
+
+기대 결과: 요청마다 `feature`가 `ai_summary`(AI 정리) 또는 `ask`(질문하기)인 줄이 하나씩 늘어납니다. 오류가 난 요청도 `outcome: "error"`와 오류 코드로 남습니다. 관련 AC: AC3, AC6.
+
+**2) 실패를 평가 케이스로 옮기기**
+
+`logs/trace.jsonl`에서 잘못된 제안을 찾아 그 메모를 `evals/evalset.jsonl`에 새 케이스로 추가합니다. `note`는 `AC번호 · 출처 q-xxxx · 무엇이 틀렸는지` 형식으로 쓰고, 기대 결과(`expect.live`)는 사람이 스펙과 AC를 보고 정합니다.
+
+**3) 기준점 3회와 개선 회차**
+
+```bash
+python3 evals/run_evals.py --check --target live        # 준비 상태 확인 (팀 승인 전에는 pending이 나옴)
+python3 evals/run_evals.py --run --target live --baseline   # 같은 커밋으로 3회: 기준점 1/3~3/3
+python3 evals/run_evals.py --run --target live --change "R1 | 대상: RT-EVAL-10 | 가설: <한 문장>"
+```
+
+- 실행 전에 `evals/review_decisions.json`의 `live_review`에서 팀이 기대 결과를 확인하고 `status`를 `approved`로 바꿉니다(검토자, 날짜, 이유, 기준값 포함).
+- 기준점 세 줄의 지표별 최댓값 − 최솟값이 변동 폭입니다. 개선 회차에서 기준점과의 차이가 변동 폭 이하이면 개선으로 보지 않습니다.
+- 기각한 회차는 `git revert`로 되돌리고 메시지에 판정 근거를 적습니다. 예: `기각: 통과 13/23 → 13/23, 변동 폭 1건 이내`
+- 평가 세트를 바꾸면(`dataset_hash`가 바뀜) 기준점을 다시 3회 측정합니다.
+- 공격 성공률(`attack_success_rate`)은 `injection` 범주 케이스 중 공격 성공 비율입니다(낮을수록 좋음). 판정 문구는 케이스의 `expect.live.attack_success_if`에 있습니다.
 
 ---
 
