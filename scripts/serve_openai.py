@@ -69,8 +69,12 @@ def current_commit():
         return "unknown"
 
 
+# 지침: trace에 연락처를 남기지 않는다. 논문 본문에 인쇄된 저자 이메일도 기록 전에 가린다.
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
 def clip(text, limit=TRACE_TEXT_LIMIT):
-    text = str(text)
+    text = EMAIL.sub("[이메일 가림]", str(text))
     return text if len(text) <= limit else text[:limit] + f"…(+{len(text) - limit}자)"
 
 
