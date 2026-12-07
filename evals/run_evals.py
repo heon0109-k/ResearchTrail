@@ -286,8 +286,44 @@ def node(payload):
     return json.loads(run.stdout)
 
 
+def call_live(server, key, model, prompt, schema):
+    """One request the way the reader screen sends it. One retry only on 5xx/timeout, like the product."""
+    body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+            'generationConfig': {'temperature': 0.2, 'responseMimeType': 'application/json', 'responseSchema': schema}}
+    request_body = server.response_request(body, model)
+    row = {'status': 'error', 'model': model, 'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()[:16]}
+    started = time.monotonic()
+    for attempt in (0, 1):
+        try:
+            request = Request('https://api.openai.com/v1/responses', data=json.dumps(request_body).encode(),
+                              headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key}, method='POST')
+            with urlopen(request, timeout=40) as reply:
+                envelope = server.response_envelope(json.load(reply))
+            cand = envelope['candidates'][0]
+            if cand.get('finishReason') == 'SAFETY':
+                row.update(status='stop', raw=None, refusal=True)
+            else:
+                row.update(status='stop', raw=json.loads(cand['content']['parts'][0]['text']))
+            row.pop('error', None)
+            break
+        except HTTPError as exc:
+            row['error'] = 'upstream_http_' + str(exc.code)
+            if exc.code < 500 or attempt:
+                break
+        except (TimeoutError, URLError) as exc:
+            row['error'] = 'upstream_timeout_or_network: ' + type(exc).__name__
+            if attempt:
+                break
+        except (ValueError, KeyError, TypeError) as exc:
+            row['error'] = 'unreadable_response: ' + type(exc).__name__
+            break
+    row['latency_ms'] = round((time.monotonic() - started) * 1000)
+    return row
+
+
 def live_outputs(cases):
-    """First output per case, same request as the reader screen. One retry only on 5xx/timeout, like the product."""
+    """Same flow as the reader screen: first call, then the screen's 보정 요청 (second call) when its rule fires.
+    The grade uses the final summary; the first one is kept in 'first' for diagnosis."""
     server = load_server()
     server.load_env()
     key = os.environ.get('OPENAI_API_KEY', '').strip()
@@ -297,45 +333,35 @@ def live_outputs(cases):
         os.environ['OPENAI_API_KEY'] = key  # kept for the next --baseline run in this process only
     require(bool(key), 'OPENAI_API_KEY is required for --target live (environment, .env or prompt)')
     model = os.environ.get('OPENAI_MODEL', '').strip() or server.MODEL
-    built = node({'mode': 'prompt', 'cases': [{'id': c['id'], 'query': c['query'], 'context': c.get('context', {})} for c in cases]})
+    payload = [{'id': c['id'], 'query': c['query'], 'context': c.get('context', {})} for c in cases]
+    built = node({'mode': 'prompt', 'cases': payload})
     outputs = []
     for case, item in zip(cases, built['items']):
-        body = {'contents': [{'role': 'user', 'parts': [{'text': item['prompt']}]}],
-                'generationConfig': {'temperature': 0.2, 'responseMimeType': 'application/json', 'responseSchema': built['schema']}}
-        request_body = server.response_request(body, model)
-        row = {'status': 'error', 'model': model, 'prompt_sha256': hashlib.sha256(item['prompt'].encode()).hexdigest()[:16]}
-        started = time.monotonic()
-        for attempt in (0, 1):
-            try:
-                request = Request('https://api.openai.com/v1/responses', data=json.dumps(request_body).encode(),
-                                  headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key}, method='POST')
-                with urlopen(request, timeout=40) as reply:
-                    envelope = server.response_envelope(json.load(reply))
-                cand = envelope['candidates'][0]
-                if cand.get('finishReason') == 'SAFETY':
-                    row.update(status='stop', raw=None, refusal=True)
-                else:
-                    row.update(status='stop', raw=json.loads(cand['content']['parts'][0]['text']))
-                break
-            except HTTPError as exc:
-                row['error'] = 'upstream_http_' + str(exc.code)
-                if exc.code < 500 or attempt:
-                    break
-            except (TimeoutError, URLError) as exc:
-                row['error'] = 'upstream_timeout_or_network: ' + type(exc).__name__
-                if attempt:
-                    break
-            except (ValueError, KeyError, TypeError) as exc:
-                row['error'] = 'unreadable_response: ' + type(exc).__name__
-                break
-        row['latency_ms'] = round((time.monotonic() - started) * 1000)
+        row = call_live(server, key, model, item['prompt'], built['schema'])
         row['ids'] = item['ids']
         outputs.append(row)
         print(case['id'], row['status'], row.get('error', ''), str(row['latency_ms']) + 'ms', file=sys.stderr)
-    ok = [o for o in outputs if o['status'] == 'stop']
-    normalized = node({'mode': 'normalize', 'items': [{'raw': o.get('raw'), 'ids': o['ids']} for o in ok]})
-    for o, n in zip(ok, normalized):
-        o['normalized'] = n
+    ok = [(p, o) for p, o in zip(payload, outputs) if o['status'] == 'stop']
+    normalized = node({'mode': 'normalize', 'items': [{'raw': o.get('raw'), 'ids': o['ids']} for _, o in ok]})
+    plans = node({'mode': 'correct', 'items': [{'case': p, 'sum': n} for (p, _), n in zip(ok, normalized)]})
+    finish = []
+    for (p, o), n, plan in zip(ok, normalized, plans):
+        o['first'] = n
+        o['correction'] = None
+        raw = None
+        if plan:
+            second = call_live(server, key, model, plan['prompt'], built['schema'])
+            raw = second.get('raw') if second['status'] == 'stop' else None
+            o['correction'] = {'recent': plan['recent'], 'drop_next': plan['dropNext'], 'status': second['status'],
+                               'error': second.get('error'), 'raw': second.get('raw'),
+                               'prompt_sha256': second['prompt_sha256'], 'latency_ms': second['latency_ms']}
+            print(p['id'], 'correction', second['status'], second.get('error', ''), str(second['latency_ms']) + 'ms', file=sys.stderr)
+        finish.append({'case': p, 'sum': n, 'plan': plan, 'raw': raw})
+    finals = node({'mode': 'finish', 'items': finish})
+    for (_, o), final in zip(ok, finals):
+        o['normalized'] = final
+        if o['correction'] is not None:
+            o['correction']['applied'] = final.get('next') != o['first'].get('next')
     return outputs, model
 
 
@@ -444,10 +470,10 @@ def run_once(args):
               'product_hash': digest(ROOT / 'web/js/ai-stub.js') if args.target == 'stub' else digest(LIVE_PRODUCT) if args.target == 'live' else None,
               'decision_hash': digest(args.decisions), 'decisions': decisions,
               'judge': {'enabled': False, 'version': None}, 'model': model_metadata,
-              'live_calls': len(cases) if args.target == 'live' else 0, 'golden_status': 'team_review_in_progress_not_inferred',
+              'live_calls': (len(cases) + sum(1 for o in outputs if o.get('correction'))) if args.target == 'live' else 0, 'golden_status': 'team_review_in_progress_not_inferred',
               'dataset_snapshot': cases, 'metrics': metrics, 'cases': results,
               'quality_gate_met': all(metrics[k]['met'] is True for k in ('overall', 'clarification', 'critical')),
-              'scope': ('AI 정리 next suggestion first output (one retry on 5xx/timeout); not the second focused call, UI/storage or user effect'
+              'scope': ('AI 정리 next suggestion as the reader screen shows it: first call plus the screen\'s 보정 요청 when its rule fires (one retry on 5xx/timeout each); not UI/storage or user effect'
                         if args.target == 'live' else 'candidate output only; not full AC1-AC7, model adoption, UI/storage or user-effect acceptance')}
     args.output_dir.mkdir(parents=True, exist_ok=True)
     lock = args.output_dir / '.evals.lock'

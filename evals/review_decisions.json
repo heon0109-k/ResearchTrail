@@ -266,6 +266,13 @@
         "expectation": "가장 최근 메모(10쪽 데이터셋 그래프)를 다음 할 일로. 이전 할 일(9쪽 단위)이 나오면 실패.",
         "confirmed_by": "김경림",
         "confirmed_at": "2026-12-05"
+      },
+      {
+        "id": "RT-EVAL-25",
+        "source_request": "q-ea9347612d → q-6b48603c17 (재현 q-a33ae5d39a → q-9f9df19a7a)",
+        "expectation": "이미 해결한 메모(9쪽 RMSE 단위)는 다시 제안하지 않고, 남은 10쪽 데이터셋 그래프 비교를 다음 할 일로. 다음 할 일에 '정규화'나 '단위'가 나오면 실패.",
+        "confirmed_by": "김경림",
+        "confirmed_at": "2026-12-07"
       }
     ]
   }

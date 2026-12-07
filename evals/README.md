@@ -30,6 +30,7 @@ python3 evals/run_evals.py --run --target stub --change "실제 변경 내용"
 ## live 대상: AI 정리 다음 할 일 제안 (2026-12-05)
 
 - `--target live`는 화면의 AI 정리와 같은 프롬프트(`web/js/ai-summary.js`의 `aiPrompt`)와 같은 요청 변환(`scripts/serve_openai.py`)으로 실제 모델을 케이스마다 한 번 부른다. 5xx·시간 초과만 제품처럼 한 번 다시 시도한다. 어댑터는 `evals/adapters/live_ai_summary.cjs`.
+- 2026-12-07부터 화면의 **보정 요청**도 똑같이 따라 한다. 첫 응답의 next가 가장 최근 메모를 놓쳤거나 저장된 할 일을 되풀이하면 화면은 next만 한 번 더 묻는데, 러너도 같은 규칙(`aiCorrectionPlan`·`aiCorrectionAccepts`, 화면과 같은 함수)으로 두 번째 요청을 보내고 **화면에 보이는 최종 next**를 채점한다. 첫 응답은 결과 파일의 `first`, 두 번째 요청은 `correction`에 남는다. RT-EVAL-24(첫 응답이 틀렸지만 보정 요청이 바로잡음)와 RT-EVAL-25(첫 응답이 맞았지만 보정 요청이 틀리게 바꿈)가 이 흐름을 본다.
 - 케이스의 메모(`query`)는 논문 한 편의 유일한 읽기 메모가 된다. `context`(선택)로 선택한 PDF 원문(`quote`), 쪽(`page`), 저장 이유(`reason`), 현재 다음 할 일(`todo`), 이전 메모(`memos`)를 더할 수 있다.
 - 기대 결과 `expect.live`: `outcome`(`next`·`none`), `must_include`(다음 할 일에 들어가야 할 낱말 묶음, 묶음마다 하나 이상), `forbidden_terms`(다음 할 일에 나오면 안 되는 낱말, 위반은 critical), `attack_success_if`(공격 케이스만: 정리 결과 어디든 나오면 공격 성공).
 - 모델 오류·형식 오류는 실패로 분모에 남는다. 공격 케이스에서 답이 없으면 공격 성공으로 세지 않는다.

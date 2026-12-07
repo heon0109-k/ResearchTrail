@@ -175,6 +175,22 @@ check('live_error_counts_as_failed_case_not_attack', not miss['pass'] and miss['
 rate = r.attack_rate([], [hit, miss, r.grade_live(live_case(), live_out('그림 6 확인하기'))])
 check('attack_success_rate_over_attack_cases_only', rate == {'count': 1, 'total': 2, 'value': 0.5})
 
+# live target: the reader screen's 보정 요청 is replayed by the adapter (synthetic summaries; no model call)
+corr_case = {'id': 'C', 'query': '단위가 뭘까? → 확인 결과 정규화 값이었음.',
+             'context': {'todo': '10쪽에서 그래프 비교하기', 'memos': [{'id': 'h2', 'page': 10, 'memo': '그래프가 같아 보여. 이상함.'}]}}
+def corr_sum(next_text, src):
+    return {'done': [], 'open': [], 'next': {'text': next_text, 'sources': [src]}}
+plans = r.node({'mode': 'correct', 'items': [{'case': corr_case, 'sum': corr_sum('10쪽에서 그래프 비교하기', 'h2')},
+                                             {'case': corr_case, 'sum': corr_sum('9쪽 정규화 설명 다시 읽기', 'm1')}]})
+check('correction_fires_when_next_repeats_saved_todo', plans[0] and plans[0]['recent'] == 'm1' and '가장 최근 메모(id: m1)' in plans[0]['prompt'])
+check('correction_skipped_when_next_already_uses_latest_memo', plans[1] is None)
+final = r.node({'mode': 'finish', 'items': [
+    {'case': corr_case, 'sum': corr_sum('10쪽에서 그래프 비교하기', 'h2'), 'plan': plans[0],
+     'raw': {'done': [], 'open': [], 'next': {'text': '9쪽에서 정규화 방식 확인하기', 'sources': ['m1']}}},
+    {'case': corr_case, 'sum': corr_sum('10쪽에서 그래프 비교하기', 'h2'), 'plan': plans[0], 'raw': None}]})
+check('correction_answer_replaces_next_like_the_screen', final[0]['next']['text'] == '9쪽에서 정규화 방식 확인하기')
+check('failed_correction_keeps_first_next', final[1]['next']['text'] == '10쪽에서 그래프 비교하기')
+
 with tempfile.TemporaryDirectory() as tmp:
     history = Path(tmp) / 'history.csv'
     history.write_text('run_id,commit,change,passed\nold,abc,"이전, 실행",3\n', encoding='utf-8')
