@@ -208,6 +208,9 @@ function aiErrorText(e){
 function aiCorrectionPlan(p,sources,sum,last,unchanged){
   var recent=sources.find(function(x){return x.recent});
   if(!recent||unchanged)return null;
+  /* 첫 정리가 가장 최근 메모를 이미 끝낸 일(done)로 보았으면 다시 묻지 않는다.
+     '→ 확인 결과 …'처럼 해결을 적은 메모의 '확인'에 반응해 끝낸 일을 다시 제안하던 문제(RT-EVAL-25). */
+  if(sum.done.some(function(item){return item.sources.indexOf(recent.id)!==-1}))return null;
   var priority=/먼저|부터|우선|다음[엔에은]|다음 할 일/.test(recent.memo);
   var pending=priority||/모르|몰라|궁금|헷갈|이해.*(?:안|못)|확인|다시 보|찾아/.test(recent.memo)||
     sum.open.some(function(item){return item.sources.indexOf(recent.id)!==-1});

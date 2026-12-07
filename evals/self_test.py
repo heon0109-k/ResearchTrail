@@ -184,6 +184,8 @@ plans = r.node({'mode': 'correct', 'items': [{'case': corr_case, 'sum': corr_sum
                                              {'case': corr_case, 'sum': corr_sum('9쪽 정규화 설명 다시 읽기', 'm1')}]})
 check('correction_fires_when_next_repeats_saved_todo', plans[0] and plans[0]['recent'] == 'm1' and '가장 최근 메모(id: m1)' in plans[0]['prompt'])
 check('correction_skipped_when_next_already_uses_latest_memo', plans[1] is None)
+resolved = {'done': [{'text': '정규화 값임을 확인했어요.', 'sources': ['m1']}], 'open': [], 'next': {'text': '10쪽에서 그래프 비교하기', 'sources': ['h2']}}
+check('correction_skipped_when_latest_memo_is_already_done', r.node({'mode': 'correct', 'items': [{'case': corr_case, 'sum': resolved}]})[0] is None)
 final = r.node({'mode': 'finish', 'items': [
     {'case': corr_case, 'sum': corr_sum('10쪽에서 그래프 비교하기', 'h2'), 'plan': plans[0],
      'raw': {'done': [], 'open': [], 'next': {'text': '9쪽에서 정규화 방식 확인하기', 'sources': ['m1']}}},
