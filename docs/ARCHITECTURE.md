@@ -153,7 +153,7 @@ workflow로 한다. 단계가 3절 함수 순서로 정해져 있어서 LLM이 �
 ### 8.1 추적 기록 `logs/trace.jsonl` (2026-12-05)
 
 - 남기는 곳: 로컬 AI 서버 `scripts/serve_openai.py`. 브라우저의 AI 요청(AI 정리, 질문하기, 질문 확장)은 모두 이 서버를 거치므로 요청마다 한 줄을 남긴다. 다른 경로를 쓰려면 `--trace <경로>`.
-- 한 줄의 필드: `request_id`(`q-`로 시작), `ts`(KST), `feature`(`ai_summary`·`ask`·`query_expansion`), `input`(프롬프트 앞 4000자, 길이, 해시, 추론 강도), `steps`(`validate_request` → `upstream_call`(상태, 지연, 토큰 수) → `parse_response`), `output`(모델 JSON 앞 4000자), `outcome`(`answered`·`refusal`·`error`), `commit`(서버 시작 시점, 수정 중이면 `-dirty`), `model`, `prompt_version`(프롬프트를 만드는 파일과 그 해시), `latency_ms`, `error`(상태, 코드).
+- 한 줄의 필드: `request_id`(`q-`로 시작), `ts`(KST), `feature`(`ai_summary`·`ask`·`query_expansion`), `input`(프롬프트 전체, 길이, 해시, 추론 강도), `steps`(`validate_request` → `upstream_call`(상태, 지연, 토큰 수) → `parse_response`), `output`(모델 JSON 전체), `outcome`(`answered`·`refusal`·`error`), `commit`(서버 시작 시점, 수정 중이면 `-dirty`), `model`, `prompt_version`(프롬프트를 만드는 파일과 그 해시), `latency_ms`, `error`(상태, 코드).
 - 응답을 보내기 전에 기록하므로, 화면에 결과가 뜬 요청은 이미 파일에 있다. 기록에 실패해도 사용자 요청은 그대로 처리한다.
 - 남기지 않음: API 키, 인증 헤더, 접속 주소, 실명·연락처. 입력에는 사용자가 쓴 메모와 선택한 원문이 들어가므로, 시연과 팀원 사용 때 메모에 실명·연락처를 쓰지 않는다. 공개 저장소에 커밋되므로 시연용 논문은 공개 논문(arXiv 등)을 쓴다.
 - 브라우저 쪽 후처리(근거 id가 없는 줄 버리기, 다음 할 일 저장 여부)는 서버 기록에 없다. 실패 분석은 `output`과 화면을 함께 본다.

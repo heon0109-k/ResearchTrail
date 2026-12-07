@@ -4,6 +4,11 @@
    response check so the runner measures exactly what the reader screen sends.
    stdin:  {"mode":"prompt","cases":[{id,query,context}]}
            {"mode":"normalize","items":[{raw,ids}]}
+           {"mode":"correct","items":[{case,sum}]}            -> correction plan or null
+           {"mode":"finish","items":[{case,sum,plan,raw}]}     -> summary the screen would show
+   correct/finish run the reader screen's 보정 요청 (aiCorrectionPlan/aiCorrectionAccepts),
+   so the runner grades the final next, not only the first answer. A case has no saved
+   action history, so the "unchanged" shortcut never applies here.
    stdout: JSON array in the same order. */
 const fs = require('fs');
 const path = require('path');
@@ -15,7 +20,7 @@ function load() {
   const context = {console};
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(PRODUCT, 'utf8') +
-    '\n;globalThis.__rt={aiSources:aiSources,aiPrompt:aiPrompt,aiNormalize:aiNormalize,AI_SCHEMA:AI_SCHEMA,AI_MODEL:AI_MODEL};',
+    '\n;globalThis.__rt={aiSources:aiSources,aiPrompt:aiPrompt,aiNormalize:aiNormalize,AI_SCHEMA:AI_SCHEMA,AI_MODEL:AI_MODEL,aiCorrectionPlan:aiCorrectionPlan,aiCorrectionAccepts:aiCorrectionAccepts};',
     context, {filename: PRODUCT});
   return context.__rt;
 }
@@ -29,7 +34,10 @@ function paper(c) {
     id: m.id || 'm' + (i + 2), page: m.page || null, mine: m.memo, text: m.quote || '', type: m.quote ? 'hl' : 'note'
   }));
   hl.push({id: 'm1', page: ctx.page || null, mine: c.query, text: ctx.quote || '', type: ctx.quote ? 'hl' : 'note'});
-  return {id: c.id, title: ctx.title || '평가용 논문', memo: ctx.reason || '', todo: ctx.todo || '', hl, noteHistory: []};
+  /* As on the reader screen, the case memo is the one just written: it carries the
+     "가장 최근 메모" label, earlier context memos come before it. */
+  const noteHistory = hl.map((h, i) => ({source_highlight_id: h.id, created_at: i + 1}));
+  return {id: c.id, title: ctx.title || '평가용 논문', memo: ctx.reason || '', todo: ctx.todo || '', hl, noteHistory};
 }
 
 function main() {
@@ -45,6 +53,23 @@ function main() {
     out = {schema: rt.AI_SCHEMA, model: rt.AI_MODEL, items: out};
   } else if (input.mode === 'normalize') {
     out = input.items.map(item => rt.aiNormalize(item.raw, item.ids));
+  } else if (input.mode === 'correct') {
+    out = input.items.map(item => {
+      const p = paper(item.case);
+      return rt.aiCorrectionPlan(p, rt.aiSources(p), item.sum, undefined, false);
+    });
+  } else if (input.mode === 'finish') {
+    out = input.items.map(item => {
+      const sum = JSON.parse(JSON.stringify(item.sum));
+      if (!item.plan) return sum;
+      const p = paper(item.case);
+      if (item.plan.dropNext) sum.next = null;
+      /* A failed second call keeps the first summary, as the screen does. */
+      if (item.raw == null) return sum;
+      const next = rt.aiNormalize(item.raw, rt.aiSources(p).map(s => s.id)).next;
+      if (rt.aiCorrectionAccepts(p, item.plan, next, undefined)) sum.next = next;
+      return sum;
+    });
   } else {
     throw new Error('unknown mode');
   }

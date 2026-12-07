@@ -26,7 +26,9 @@ MAX_BODY_BYTES = 200_000
 MODEL = "gpt-6-luna"
 # Operating trace: one JSON line per AI request (docs/ARCHITECTURE.md 8절).
 TRACE_PATH = ROOT / "logs/trace.jsonl"
-TRACE_TEXT_LIMIT = 4000
+# Whole prompt and output, so a failure can be traced to retrieval or to the model.
+# The request body itself is capped at MAX_BODY_BYTES, so a line stays bounded.
+TRACE_TEXT_LIMIT = MAX_BODY_BYTES
 KST = timezone(timedelta(hours=9))
 # The browser builds each prompt; the file that defines it is the prompt version.
 FEATURES = (
@@ -67,8 +69,12 @@ def current_commit():
         return "unknown"
 
 
+# 지침: trace에 연락처를 남기지 않는다. 논문 본문에 인쇄된 저자 이메일도 기록 전에 가린다.
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
 def clip(text, limit=TRACE_TEXT_LIMIT):
-    text = str(text)
+    text = EMAIL.sub("[이메일 가림]", str(text))
     return text if len(text) <= limit else text[:limit] + f"…(+{len(text) - limit}자)"
 
 

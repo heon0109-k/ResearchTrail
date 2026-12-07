@@ -137,6 +137,10 @@ class OpenAIServerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             server_module.response_envelope({"status": "incomplete", "output": []})
 
+    def test_trace_masks_email_addresses(self):
+        self.assertEqual(server_module.clip("email: Kim.Lee@uni.ac.kr 본문"), "email: [이메일 가림] 본문")
+        self.assertEqual(server_module.clip("p.3 그림 6"), "p.3 그림 6")
+
     def test_each_ai_request_appends_one_trace_line_without_secrets(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:

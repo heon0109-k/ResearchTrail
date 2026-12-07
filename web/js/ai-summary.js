@@ -203,6 +203,27 @@ function aiErrorText(e){
   return 'OpenAI 서버 연결을 확인해 주세요. python3 scripts/serve_openai.py로 실행한 화면에서 다시 시도해 주세요.';
 }
 
+/* 보정 요청: 첫 정리의 next가 가장 최근 메모의 확인할 점을 놓쳤거나 저장된 할 일을 되풀이하면
+   next만 한 번 더 묻는다. 화면(aiRun)과 평가 러너(evals/adapters/live_ai_summary.cjs)가 이 두 함수를 함께 쓴다. */
+function aiCorrectionPlan(p,sources,sum,last,unchanged){
+  var recent=sources.find(function(x){return x.recent});
+  if(!recent||unchanged)return null;
+  /* 첫 정리가 가장 최근 메모를 이미 끝낸 일(done)로 보았으면 다시 묻지 않는다.
+     '→ 확인 결과 …'처럼 해결을 적은 메모의 '확인'에 반응해 끝낸 일을 다시 제안하던 문제(RT-EVAL-25). */
+  if(sum.done.some(function(item){return item.sources.indexOf(recent.id)!==-1}))return null;
+  var priority=/먼저|부터|우선|다음[엔에은]|다음 할 일/.test(recent.memo);
+  var pending=priority||/모르|몰라|궁금|헷갈|이해.*(?:안|못)|확인|다시 보|찾아/.test(recent.memo)||
+    sum.open.some(function(item){return item.sources.indexOf(recent.id)!==-1});
+  var duplicate=sum.next&&(aiSameTodo(sum.next.text,p.todo)||(last&&last.final_action===p.todo&&aiSameTodo(sum.next.text,last.original_candidate)));
+  var missedLatest=sum.next&&sum.next.sources.indexOf(recent.id)===-1;
+  if(!pending||(sum.next&&!duplicate&&!missedLatest))return null;
+  return {recent:recent.id,dropNext:!!(priority&&missedLatest),prompt:aiPrompt({title:p.title},sources)+'\n이번에는 가장 최근 메모(id: '+recent.id+
+    ')를 중심으로 next만 다시 제안한다. 그 메모의 확인할 점을 바로 실행할 수 있는 행동 한 가지로 바꾸고, sources에 이 메모 id를 넣는다. 다른 메모는 뜻을 이해하는 데 참고하고, 확인할 점이 정말 없으면 비운다. done과 open은 빈 배열로 둔다.'};
+}
+function aiCorrectionAccepts(p,plan,next,last){
+  return !!(next&&next.sources.indexOf(plan.recent)!==-1&&!aiSameTodo(next.text,p.todo)&&
+    !(last&&last.final_action===p.todo&&aiSameTodo(next.text,last.original_candidate)));
+}
 function aiRun(p,force){
   if(!p||!aiOn())return;
   var cfg=aiCfg(),sources=aiSources(p),hash=aiHash(sources,p.todo);
@@ -221,22 +242,14 @@ function aiRun(p,force){
   }
   var ids=sources.map(function(x){return x.id}),recent=sources.find(function(x){return x.recent});
   var unchanged=last&&last.kind==='ai'&&last.final_action===p.todo&&last.source_memo_hash===memoHash;
-  var priority=recent&&/먼저|부터|우선|다음[엔에은]|다음 할 일/.test(recent.memo);
   function improveNext(sum){
-    if(!recent||unchanged)return sum;
-    var pending=priority||/모르|몰라|궁금|헷갈|이해.*(?:안|못)|확인|다시 보|찾아/.test(recent.memo)||
-      sum.open.some(function(item){return item.sources.indexOf(recent.id)!==-1});
-    var duplicate=sum.next&&(aiSameTodo(sum.next.text,p.todo)||(last&&last.final_action===p.todo&&aiSameTodo(sum.next.text,last.original_candidate)));
-    var missedLatest=sum.next&&sum.next.sources.indexOf(recent.id)===-1;
-    if(!pending||(sum.next&&!duplicate&&!missedLatest))return sum;
-    if(priority&&missedLatest)sum.next=null;
-    var prompt=aiPrompt({title:p.title},sources)+'\n이번에는 가장 최근 메모(id: '+recent.id+
-      ')를 중심으로 next만 다시 제안한다. 그 메모의 확인할 점을 바로 실행할 수 있는 행동 한 가지로 바꾸고, sources에 이 메모 id를 넣는다. 다른 메모는 뜻을 이해하는 데 참고하고, 확인할 점이 정말 없으면 비운다. done과 open은 빈 배열로 둔다.';
-    return aiCall(cfg,prompt,stillCurrent).then(function(raw){
+    var plan=aiCorrectionPlan(p,sources,sum,last,unchanged);
+    if(!plan)return sum;
+    if(plan.dropNext)sum.next=null;
+    return aiCall(cfg,plan.prompt,stillCurrent).then(function(raw){
       if(!stillCurrent())return sum;
       var next=aiNormalize(raw,ids).next;
-      if(next&&next.sources.indexOf(recent.id)!==-1&&!aiSameTodo(next.text,p.todo)&&
-        !(last&&last.final_action===p.todo&&aiSameTodo(next.text,last.original_candidate)))sum.next=next;
+      if(aiCorrectionAccepts(p,plan,next,last))sum.next=next;
       return sum;
     }).catch(function(){return sum});
   }
@@ -538,4 +551,4 @@ function aiInit(p){
   aiRender(p);aiWirePanel(p);
   if(aiOn())aiSchedule(p,300);
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={aiThinking:aiThinking,aiNormalize:aiNormalize,aiSources:aiSources,aiHash:aiHash,aiPrompt:aiPrompt,aiParseText:aiParseText,aiSameTodo:aiSameTodo};
+if(typeof module!=='undefined'&&module.exports)module.exports={aiThinking:aiThinking,aiNormalize:aiNormalize,aiSources:aiSources,aiHash:aiHash,aiPrompt:aiPrompt,aiParseText:aiParseText,aiSameTodo:aiSameTodo,aiCorrectionPlan:aiCorrectionPlan,aiCorrectionAccepts:aiCorrectionAccepts};
