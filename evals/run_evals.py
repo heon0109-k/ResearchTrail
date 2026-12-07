@@ -5,7 +5,7 @@ with the same prompt and response check as the AI 정리 screen (web/js/ai-summa
 Golden files are read-only."""
 import argparse
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -16,7 +16,6 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -463,7 +462,12 @@ def run_once(args):
         results = [grade(c, o, args.target) for c, o in zip(cases, outputs)]
         thresholds = decisions['thresholds']
     metrics = aggregate(cases, results, args.target, thresholds)
-    run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-' + uuid4().hex[:8]
+    # 지침 형식: 실행 시각(KST) YYYY-MM-DDTHHMM. 같은 분에 또 실행하면 -2, -3을 붙여 결과 파일 이름이 겹치지 않게 한다.
+    started = datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%dT%H%M')
+    run_id, n = started, 1
+    while (args.output_dir / (run_id + '.json')).exists():
+        n += 1
+        run_id = started + '-' + str(n)
     report = {'run_id': run_id, 'target': args.target, 'dataset_role': decisions['dataset_role'],
               'commit': git('rev-parse', 'HEAD'), 'dirty_status': git('status', '--short'),
               'change': args.change, 'versions': hashes, 'schema_hash': digest(SCHEMA),

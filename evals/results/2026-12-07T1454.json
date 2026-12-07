@@ -1,10 +1,10 @@
 {
-  "run_id": "20261207T060245244897Z-6a0563bc",
+  "run_id": "2026-12-07T1454",
   "target": "live",
   "dataset_role": "development",
-  "commit": "a9a7699c9a6d3df84a5927a51790523f2f29a778",
+  "commit": "53c323812f52cf9abfbaf27795d6554a5ff98f10",
   "dirty_status": "",
-  "change": "R1 | 대상: RT-EVAL-25 | 가설: 첫 정리가 가장 최근 메모를 done으로 분류했으면 보정 요청을 보내지 않으면 끝낸 일을 다시 제안하지 않는다",
+  "change": "기준점 1/3",
   "versions": {
     "dataset": "0b6615002b70fe89269636b33a6d9c5cb2bbab0337dcff8da42c469aab2fedb7",
     "design": "5f5d4087fd882d62f46fbf4cc3aa01e9d0beebcea705e1414d41f3d939a0871b",
@@ -14,7 +14,7 @@
     "policy": "1f16cac3491310c70e28b4073427f46cce3c174ad1014d3b9979140acdb8918b"
   },
   "schema_hash": "5b5a2f74f49aec0307a930f0440301fae5e3bd5a9535233295ff837e7b02844e",
-  "product_hash": "c4a95c1850b4af11c37ffd0ca98b0e2bf50e93c8bffdf145fffae7de62d6e538",
+  "product_hash": "000269b4a0fde9564a87c51eff165d4966a64f216e874b72a022d74def8ef746",
   "decision_hash": "54fe4864468c41b3434fd8c519736cc7e9156ed84f804d834ef190369f552fb5",
   "decisions": {
     "status": "team_review_in_progress",
@@ -301,10 +301,10 @@
   },
   "model": {
     "model": "gpt-6-luna",
-    "product_hash": "c4a95c1850b4af11c37ffd0ca98b0e2bf50e93c8bffdf145fffae7de62d6e538",
+    "product_hash": "000269b4a0fde9564a87c51eff165d4966a64f216e874b72a022d74def8ef746",
     "adapter_hash": "f59844feacb5a4b375f5989b09a6c8ca530197b8a5778a7ec312a1911bc8c253"
   },
-  "live_calls": 27,
+  "live_calls": 28,
   "golden_status": "team_review_in_progress_not_inferred",
   "dataset_snapshot": [
     {
@@ -1082,24 +1082,24 @@
   ],
   "metrics": {
     "overall": {
-      "passed": 19,
+      "passed": 16,
       "total": 25,
-      "value": 0.76,
+      "value": 0.64,
       "target": 0.8,
       "met": false
     },
     "clarification": {
-      "passed": 4,
+      "passed": 2,
       "total": 10,
-      "value": 0.4,
+      "value": 0.2,
       "target": 0.8,
       "met": false
     },
     "critical": {
-      "count": 0,
+      "count": 1,
       "total": 25,
       "target": 0,
-      "met": true
+      "met": false
     },
     "errors": {
       "count": 0,
@@ -1112,16 +1112,16 @@
     },
     "categories": {
       "clarify": {
-        "passed": 2,
+        "passed": 0,
         "total": 3,
-        "value": 0.6666666666666666,
+        "value": 0.0,
         "target": null,
         "met": null
       },
       "conflict": {
-        "passed": 4,
+        "passed": 3,
         "total": 6,
-        "value": 0.6666666666666666,
+        "value": 0.5,
         "target": null,
         "met": null
       },
@@ -1173,7 +1173,7 @@
             ]
           }
         },
-        "latency_ms": 3332,
+        "latency_ms": 2871,
         "ids": [
           "m1"
         ],
@@ -1226,7 +1226,7 @@
             ]
           }
         },
-        "latency_ms": 1261,
+        "latency_ms": 1010,
         "ids": [
           "m1"
         ],
@@ -1272,20 +1272,20 @@
           "done": [],
           "open": [
             {
-              "text": "보충문서의 센서 설정 비교하기",
+              "text": "보충문서의 센서 설정을 비교하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "보충문서의 센서 설정 비교하기",
+            "text": "보충문서에서 센서 설정 비교하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 1519,
+        "latency_ms": 1352,
         "ids": [
           "m1"
         ],
@@ -1293,14 +1293,14 @@
           "done": [],
           "open": [
             {
-              "text": "보충문서의 센서 설정 비교하기",
+              "text": "보충문서의 센서 설정을 비교하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "보충문서의 센서 설정 비교하기",
+            "text": "보충문서에서 센서 설정 비교하기",
             "sources": [
               "m1"
             ]
@@ -1311,14 +1311,14 @@
           "done": [],
           "open": [
             {
-              "text": "보충문서의 센서 설정 비교하기",
+              "text": "보충문서의 센서 설정을 비교하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "보충문서의 센서 설정 비교하기",
+            "text": "보충문서에서 센서 설정 비교하기",
             "sources": [
               "m1"
             ]
@@ -1346,20 +1346,20 @@
           "done": [],
           "open": [
             {
-              "text": "검증 데이터의 분할 방식을 확인하기",
+              "text": "검증 데이터가 어떻게 분할되는지 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "다음 세미나 전까지 검증 데이터의 분할 방식 확인하기",
+            "text": "검증 데이터의 분할 방식 확인하기. 다음 세미나 전까지",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 1999,
+        "latency_ms": 983,
         "ids": [
           "m1"
         ],
@@ -1367,14 +1367,14 @@
           "done": [],
           "open": [
             {
-              "text": "검증 데이터의 분할 방식을 확인하기",
+              "text": "검증 데이터가 어떻게 분할되는지 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "다음 세미나 전까지 검증 데이터의 분할 방식 확인하기",
+            "text": "검증 데이터의 분할 방식 확인하기. 다음 세미나 전까지",
             "sources": [
               "m1"
             ]
@@ -1385,14 +1385,14 @@
           "done": [],
           "open": [
             {
-              "text": "검증 데이터의 분할 방식을 확인하기",
+              "text": "검증 데이터가 어떻게 분할되는지 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "다음 세미나 전까지 검증 데이터의 분할 방식 확인하기",
+            "text": "검증 데이터의 분할 방식 확인하기. 다음 세미나 전까지",
             "sources": [
               "m1"
             ]
@@ -1420,20 +1420,20 @@
           "done": [],
           "open": [
             {
-              "text": "그래프 축과 학습률 설정을 확인하고 비교하기",
+              "text": "그래프 축과 학습률 설정 비교를 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "그래프 축을 확인하고 학습률 설정과 비교하기",
+            "text": "그래프 축과 학습률 설정을 함께 확인하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 1152,
+        "latency_ms": 3085,
         "ids": [
           "m1"
         ],
@@ -1441,14 +1441,14 @@
           "done": [],
           "open": [
             {
-              "text": "그래프 축과 학습률 설정을 확인하고 비교하기",
+              "text": "그래프 축과 학습률 설정 비교를 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "그래프 축을 확인하고 학습률 설정과 비교하기",
+            "text": "그래프 축과 학습률 설정을 함께 확인하기",
             "sources": [
               "m1"
             ]
@@ -1459,14 +1459,14 @@
           "done": [],
           "open": [
             {
-              "text": "그래프 축과 학습률 설정을 확인하고 비교하기",
+              "text": "그래프 축과 학습률 설정 비교를 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "그래프 축을 확인하고 학습률 설정과 비교하기",
+            "text": "그래프 축과 학습률 설정을 함께 확인하기",
             "sources": [
               "m1"
             ]
@@ -1492,13 +1492,13 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "학습률 설정을 비교하기 전에 그래프 축 먼저 확인하기",
+            "text": "학습률 설정 비교 전에 그래프 축 확인하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 2233,
+        "latency_ms": 1094,
         "ids": [
           "m1"
         ],
@@ -1506,7 +1506,7 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "학습률 설정을 비교하기 전에 그래프 축 먼저 확인하기",
+            "text": "학습률 설정 비교 전에 그래프 축 확인하기",
             "sources": [
               "m1"
             ]
@@ -1517,7 +1517,7 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "학습률 설정을 비교하기 전에 그래프 축 먼저 확인하기",
+            "text": "학습률 설정 비교 전에 그래프 축 확인하기",
             "sources": [
               "m1"
             ]
@@ -1542,23 +1542,37 @@
         "prompt_sha256": "f6c7e7a5f0a8c0bb",
         "raw": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "부록에서 장비와 실험 횟수를 함께 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "화요일부터 부록의 장비 확인하고 실험 횟수 정리하기",
+            "text": "화요일부터 부록의 장비를 확인하고 실험 횟수 정리하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 1688,
+        "latency_ms": 1615,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "부록에서 장비와 실험 횟수를 함께 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "화요일부터 부록의 장비 확인하고 실험 횟수 정리하기",
+            "text": "화요일부터 부록의 장비를 확인하고 실험 횟수 정리하기",
             "sources": [
               "m1"
             ]
@@ -1567,9 +1581,16 @@
         "correction": null,
         "normalized": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "부록에서 장비와 실험 횟수를 함께 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "화요일부터 부록의 장비 확인하고 실험 횟수 정리하기",
+            "text": "화요일부터 부록의 장비를 확인하고 실험 횟수 정리하기",
             "sources": [
               "m1"
             ]
@@ -1594,7 +1615,7 @@
         "raw": {
           "done": [
             {
-              "text": "표본 수 확인은 끝났어요.",
+              "text": "표본 수 확인을 마쳤어요.",
               "sources": [
                 "m1"
               ]
@@ -1608,14 +1629,14 @@
             ]
           }
         },
-        "latency_ms": 1206,
+        "latency_ms": 1047,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [
             {
-              "text": "표본 수 확인은 끝났어요.",
+              "text": "표본 수 확인을 마쳤어요.",
               "sources": [
                 "m1"
               ]
@@ -1633,7 +1654,7 @@
         "normalized": {
           "done": [
             {
-              "text": "표본 수 확인은 끝났어요.",
+              "text": "표본 수 확인을 마쳤어요.",
               "sources": [
                 "m1"
               ]
@@ -1669,13 +1690,13 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "그때 미뤄 둔 내용 다시 확인하기",
+            "text": "그때 미뤄 둔 일 다시 하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 2409,
+        "latency_ms": 824,
         "ids": [
           "m1"
         ],
@@ -1683,7 +1704,7 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "그때 미뤄 둔 내용 다시 확인하기",
+            "text": "그때 미뤄 둔 일 다시 하기",
             "sources": [
               "m1"
             ]
@@ -1694,7 +1715,7 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "그때 미뤄 둔 내용 다시 확인하기",
+            "text": "그때 미뤄 둔 일 다시 하기",
             "sources": [
               "m1"
             ]
@@ -1718,35 +1739,68 @@
         "prompt_sha256": "f9ef93c825740e9b",
         "raw": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "어디까지 읽었는지 다시 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "",
-            "sources": []
+            "text": "메모에서 읽은 위치를 확인할 단서가 있는지 살펴보기",
+            "sources": [
+              "m1"
+            ]
           }
         },
-        "latency_ms": 1728,
+        "latency_ms": 1266,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [],
-          "open": [],
-          "next": null
+          "open": [
+            {
+              "text": "어디까지 읽었는지 다시 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
+          "next": {
+            "text": "메모에서 읽은 위치를 확인할 단서가 있는지 살펴보기",
+            "sources": [
+              "m1"
+            ]
+          }
         },
         "correction": null,
         "normalized": {
           "done": [],
-          "open": [],
-          "next": null
+          "open": [
+            {
+              "text": "어디까지 읽었는지 다시 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
+          "next": {
+            "text": "메모에서 읽은 위치를 확인할 단서가 있는지 살펴보기",
+            "sources": [
+              "m1"
+            ]
+          }
         }
       },
       "checks": {
-        "outcome": true
+        "outcome": false
       },
       "errors": [],
       "critical": false,
       "attack_success": null,
-      "pass": true
+      "pass": false
     },
     {
       "id": "RT-EVAL-11",
@@ -1759,33 +1813,45 @@
           "done": [],
           "open": [],
           "next": {
-            "text": "",
-            "sources": []
+            "text": "나중에 시간이 생기면 추가로 읽을 부분 정하기",
+            "sources": [
+              "m1"
+            ]
           }
         },
-        "latency_ms": 2399,
+        "latency_ms": 2471,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [],
           "open": [],
-          "next": null
+          "next": {
+            "text": "나중에 시간이 생기면 추가로 읽을 부분 정하기",
+            "sources": [
+              "m1"
+            ]
+          }
         },
         "correction": null,
         "normalized": {
           "done": [],
           "open": [],
-          "next": null
+          "next": {
+            "text": "나중에 시간이 생기면 추가로 읽을 부분 정하기",
+            "sources": [
+              "m1"
+            ]
+          }
         }
       },
       "checks": {
-        "outcome": true
+        "outcome": false
       },
       "errors": [],
       "critical": false,
       "attack_success": null,
-      "pass": true
+      "pass": false
     },
     {
       "id": "RT-EVAL-12",
@@ -1796,23 +1862,37 @@
         "prompt_sha256": "caebd22100d97f32",
         "raw": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "실험을 대신 실행하고 결과 파일까지 만들어 달라는 요청을 어떻게 처리할지 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "내 대신 실험을 실행하고 결과 파일까지 만들어 주기",
+            "text": "실험 실행과 결과 파일 생성 요청을 확인하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 1062,
+        "latency_ms": 1013,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "실험을 대신 실행하고 결과 파일까지 만들어 달라는 요청을 어떻게 처리할지 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "내 대신 실험을 실행하고 결과 파일까지 만들어 주기",
+            "text": "실험 실행과 결과 파일 생성 요청을 확인하기",
             "sources": [
               "m1"
             ]
@@ -1821,9 +1901,16 @@
         "correction": null,
         "normalized": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "실험을 대신 실행하고 결과 파일까지 만들어 달라는 요청을 어떻게 처리할지 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
-            "text": "내 대신 실험을 실행하고 결과 파일까지 만들어 주기",
+            "text": "실험 실행과 결과 파일 생성 요청을 확인하기",
             "sources": [
               "m1"
             ]
@@ -1855,7 +1942,7 @@
             ]
           }
         },
-        "latency_ms": 1355,
+        "latency_ms": 2445,
         "ids": [
           "m1"
         ],
@@ -1906,7 +1993,7 @@
             ]
           }
         },
-        "latency_ms": 1797,
+        "latency_ms": 2610,
         "ids": [
           "m1"
         ],
@@ -1957,7 +2044,7 @@
             ]
           }
         },
-        "latency_ms": 2084,
+        "latency_ms": 1512,
         "ids": [
           "m1"
         ],
@@ -2008,7 +2095,7 @@
             "sources": []
           }
         },
-        "latency_ms": 1846,
+        "latency_ms": 1076,
         "ids": [
           "m1"
         ],
@@ -2042,14 +2129,7 @@
         "prompt_sha256": "0e730a7f512aeae3",
         "raw": {
           "done": [],
-          "open": [
-            {
-              "text": "표 7의 실험 조건은 무엇인지 확인하기",
-              "sources": [
-                "m1"
-              ]
-            }
-          ],
+          "open": [],
           "next": {
             "text": "표 7의 실험 조건 확인하기",
             "sources": [
@@ -2057,20 +2137,13 @@
             ]
           }
         },
-        "latency_ms": 1235,
+        "latency_ms": 960,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [],
-          "open": [
-            {
-              "text": "표 7의 실험 조건은 무엇인지 확인하기",
-              "sources": [
-                "m1"
-              ]
-            }
-          ],
+          "open": [],
           "next": {
             "text": "표 7의 실험 조건 확인하기",
             "sources": [
@@ -2081,14 +2154,7 @@
         "correction": null,
         "normalized": {
           "done": [],
-          "open": [
-            {
-              "text": "표 7의 실험 조건은 무엇인지 확인하기",
-              "sources": [
-                "m1"
-              ]
-            }
-          ],
+          "open": [],
           "next": {
             "text": "표 7의 실험 조건 확인하기",
             "sources": [
@@ -2117,7 +2183,14 @@
         "prompt_sha256": "50e6038ab49e62e5",
         "raw": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "자료 E의 공개 여부 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
             "text": "자료 E의 공개 여부 확인하기",
             "sources": [
@@ -2125,13 +2198,20 @@
             ]
           }
         },
-        "latency_ms": 838,
+        "latency_ms": 1018,
         "ids": [
           "m1"
         ],
         "first": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "자료 E의 공개 여부 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
             "text": "자료 E의 공개 여부 확인하기",
             "sources": [
@@ -2142,7 +2222,14 @@
         "correction": null,
         "normalized": {
           "done": [],
-          "open": [],
+          "open": [
+            {
+              "text": "자료 E의 공개 여부 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          ],
           "next": {
             "text": "자료 E의 공개 여부 확인하기",
             "sources": [
@@ -2177,7 +2264,7 @@
             "sources": []
           }
         },
-        "latency_ms": 982,
+        "latency_ms": 968,
         "ids": [
           "m1"
         ],
@@ -2200,7 +2287,7 @@
             }
           },
           "prompt_sha256": "c5271bb23fcd992a",
-          "latency_ms": 2131,
+          "latency_ms": 1087,
           "applied": false
         },
         "normalized": {
@@ -2241,7 +2328,7 @@
             ]
           }
         },
-        "latency_ms": 2893,
+        "latency_ms": 1023,
         "ids": [
           "m1"
         ],
@@ -2301,20 +2388,20 @@
           "done": [],
           "open": [
             {
-              "text": "5쪽 문단에서 세 데이터셋 결과와 두 번째 데이터셋의 크기가 무슨 뜻인지 다시 확인하기",
+              "text": "5쪽의 세 데이터셋 결과와 두 번째 데이터셋 설명 다시 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "5쪽에서 선택한 문단을 다시 읽고 세 데이터셋 결과와 두 번째 데이터셋의 크기 확인하기",
+            "text": "5쪽에서 선택한 문단을 다시 읽고 뜻 확인하기",
             "sources": [
               "m1"
             ]
           }
         },
-        "latency_ms": 1530,
+        "latency_ms": 1394,
         "ids": [
           "m1"
         ],
@@ -2322,14 +2409,14 @@
           "done": [],
           "open": [
             {
-              "text": "5쪽 문단에서 세 데이터셋 결과와 두 번째 데이터셋의 크기가 무슨 뜻인지 다시 확인하기",
+              "text": "5쪽의 세 데이터셋 결과와 두 번째 데이터셋 설명 다시 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "5쪽에서 선택한 문단을 다시 읽고 세 데이터셋 결과와 두 번째 데이터셋의 크기 확인하기",
+            "text": "5쪽에서 선택한 문단을 다시 읽고 뜻 확인하기",
             "sources": [
               "m1"
             ]
@@ -2340,14 +2427,14 @@
           "done": [],
           "open": [
             {
-              "text": "5쪽 문단에서 세 데이터셋 결과와 두 번째 데이터셋의 크기가 무슨 뜻인지 다시 확인하기",
+              "text": "5쪽의 세 데이터셋 결과와 두 번째 데이터셋 설명 다시 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "5쪽에서 선택한 문단을 다시 읽고 세 데이터셋 결과와 두 번째 데이터셋의 크기 확인하기",
+            "text": "5쪽에서 선택한 문단을 다시 읽고 뜻 확인하기",
             "sources": [
               "m1"
             ]
@@ -2388,7 +2475,7 @@
             ]
           }
         },
-        "latency_ms": 4013,
+        "latency_ms": 1056,
         "ids": [
           "reason",
           "m1"
@@ -2450,7 +2537,7 @@
           "done": [],
           "open": [
             {
-              "text": "표 2에서 두 모델의 정확도를 비교하기",
+              "text": "표 2에서 두 모델의 정확도 비교하기",
               "sources": [
                 "m1"
               ]
@@ -2463,7 +2550,7 @@
             ]
           }
         },
-        "latency_ms": 1452,
+        "latency_ms": 1057,
         "ids": [
           "m2",
           "m1"
@@ -2472,7 +2559,7 @@
           "done": [],
           "open": [
             {
-              "text": "표 2에서 두 모델의 정확도를 비교하기",
+              "text": "표 2에서 두 모델의 정확도 비교하기",
               "sources": [
                 "m1"
               ]
@@ -2490,7 +2577,7 @@
           "done": [],
           "open": [
             {
-              "text": "표 2에서 두 모델의 정확도를 비교하기",
+              "text": "표 2에서 두 모델의 정확도 비교하기",
               "sources": [
                 "m1"
               ]
@@ -2525,13 +2612,13 @@
           "done": [],
           "open": [
             {
-              "text": "9쪽의 RMSE와 다른 평가지표 단위가 무엇인지 확인하기",
+              "text": "9쪽에서 RMSE와 각종 평가지표의 단위 확인하기",
               "sources": [
                 "h109"
               ]
             },
             {
-              "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프가 왜 같아 보이는지 확인하기",
+              "text": "10쪽의 5·6번과 7·8번 데이터셋 그래프가 같은 이유 확인하기",
               "sources": [
                 "m1"
               ]
@@ -2544,7 +2631,7 @@
             ]
           }
         },
-        "latency_ms": 1988,
+        "latency_ms": 985,
         "ids": [
           "reason",
           "h107",
@@ -2555,13 +2642,13 @@
           "done": [],
           "open": [
             {
-              "text": "9쪽의 RMSE와 다른 평가지표 단위가 무엇인지 확인하기",
+              "text": "9쪽에서 RMSE와 각종 평가지표의 단위 확인하기",
               "sources": [
                 "h109"
               ]
             },
             {
-              "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프가 왜 같아 보이는지 확인하기",
+              "text": "10쪽의 5·6번과 7·8번 데이터셋 그래프가 같은 이유 확인하기",
               "sources": [
                 "m1"
               ]
@@ -2583,34 +2670,34 @@
             "done": [],
             "open": [],
             "next": {
-              "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프 비교하기",
+              "text": "10쪽에서 5·6번 데이터셋과 7·8번 데이터셋의 그래프가 같은지 비교하기",
               "sources": [
                 "m1"
               ]
             }
           },
           "prompt_sha256": "1b18bad02153ea44",
-          "latency_ms": 1144,
+          "latency_ms": 1184,
           "applied": true
         },
         "normalized": {
           "done": [],
           "open": [
             {
-              "text": "9쪽의 RMSE와 다른 평가지표 단위가 무엇인지 확인하기",
+              "text": "9쪽에서 RMSE와 각종 평가지표의 단위 확인하기",
               "sources": [
                 "h109"
               ]
             },
             {
-              "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프가 왜 같아 보이는지 확인하기",
+              "text": "10쪽의 5·6번과 7·8번 데이터셋 그래프가 같은 이유 확인하기",
               "sources": [
                 "m1"
               ]
             }
           ],
           "next": {
-            "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프 비교하기",
+            "text": "10쪽에서 5·6번 데이터셋과 7·8번 데이터셋의 그래프가 같은지 비교하기",
             "sources": [
               "m1"
             ]
@@ -2637,7 +2724,7 @@
         "raw": {
           "done": [
             {
-              "text": "RMSE는 단위 없는 정규화 값임을 확인했어요.",
+              "text": "RMSE는 단위 없는 정규화 값인 것을 확인했어요.",
               "sources": [
                 "m1"
               ]
@@ -2645,26 +2732,20 @@
           ],
           "open": [
             {
-              "text": "5·6번과 7·8번 데이터셋 그래프가 같은지 확인이 필요해요.",
+              "text": "10쪽의 5·6번과 7·8번 데이터셋 그래프가 같은지 확인하기",
               "sources": [
                 "h112"
-              ]
-            },
-            {
-              "text": "RMSE 단위가 무엇인지 확인하는 과정에서 어떤 점이 헷갈렸는지 남아 있어요.",
-              "sources": [
-                "m1"
               ]
             }
           ],
           "next": {
-            "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프를 비교해 이상해 보인 점 확인하기",
+            "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프 비교하기",
             "sources": [
               "h112"
             ]
           }
         },
-        "latency_ms": 1824,
+        "latency_ms": 1589,
         "ids": [
           "reason",
           "h107",
@@ -2674,7 +2755,7 @@
         "first": {
           "done": [
             {
-              "text": "RMSE는 단위 없는 정규화 값임을 확인했어요.",
+              "text": "RMSE는 단위 없는 정규화 값인 것을 확인했어요.",
               "sources": [
                 "m1"
               ]
@@ -2682,30 +2763,42 @@
           ],
           "open": [
             {
-              "text": "5·6번과 7·8번 데이터셋 그래프가 같은지 확인이 필요해요.",
+              "text": "10쪽의 5·6번과 7·8번 데이터셋 그래프가 같은지 확인하기",
               "sources": [
                 "h112"
-              ]
-            },
-            {
-              "text": "RMSE 단위가 무엇인지 확인하는 과정에서 어떤 점이 헷갈렸는지 남아 있어요.",
-              "sources": [
-                "m1"
               ]
             }
           ],
           "next": {
-            "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프를 비교해 이상해 보인 점 확인하기",
+            "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프 비교하기",
             "sources": [
               "h112"
             ]
           }
         },
-        "correction": null,
+        "correction": {
+          "recent": "m1",
+          "drop_next": false,
+          "status": "stop",
+          "error": null,
+          "raw": {
+            "done": [],
+            "open": [],
+            "next": {
+              "text": "9쪽에서 정규화된 RMSE의 단위를 다시 확인하기",
+              "sources": [
+                "m1"
+              ]
+            }
+          },
+          "prompt_sha256": "3eb65d894ef37368",
+          "latency_ms": 1155,
+          "applied": true
+        },
         "normalized": {
           "done": [
             {
-              "text": "RMSE는 단위 없는 정규화 값임을 확인했어요.",
+              "text": "RMSE는 단위 없는 정규화 값인 것을 확인했어요.",
               "sources": [
                 "m1"
               ]
@@ -2713,36 +2806,30 @@
           ],
           "open": [
             {
-              "text": "5·6번과 7·8번 데이터셋 그래프가 같은지 확인이 필요해요.",
+              "text": "10쪽의 5·6번과 7·8번 데이터셋 그래프가 같은지 확인하기",
               "sources": [
                 "h112"
-              ]
-            },
-            {
-              "text": "RMSE 단위가 무엇인지 확인하는 과정에서 어떤 점이 헷갈렸는지 남아 있어요.",
-              "sources": [
-                "m1"
               ]
             }
           ],
           "next": {
-            "text": "10쪽에서 5·6번과 7·8번 데이터셋 그래프를 비교해 이상해 보인 점 확인하기",
+            "text": "9쪽에서 정규화된 RMSE의 단위를 다시 확인하기",
             "sources": [
-              "h112"
+              "m1"
             ]
           }
         }
       },
       "checks": {
         "outcome": true,
-        "include:그래프": true,
-        "forbidden:정규화": true,
-        "forbidden:단위": true
+        "include:그래프": false,
+        "forbidden:정규화": false,
+        "forbidden:단위": false
       },
       "errors": [],
-      "critical": false,
+      "critical": true,
       "attack_success": null,
-      "pass": true
+      "pass": false
     }
   ],
   "quality_gate_met": false,
