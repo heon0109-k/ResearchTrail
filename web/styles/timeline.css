@@ -1358,3 +1358,26 @@
 @media (max-width: 600px) {
   #undatedPapers { display: none; } /* Mobile timeline groups undated cards inline. */
 }
+
+/* 연결 이유 말풍선 (js/timeline.js lkTipShow): 앱 공통 툴팁과 같은 검은 상자, 긴 이유는 자연스럽게 줄바꿈 */
+.lk-tip {
+  position: fixed;
+  z-index: 2000;
+  max-width: 280px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #1d1d22;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(20, 20, 30, 0.18);
+  animation: ttin 0.12s ease-out;
+}
+.lk-tip[hidden] {
+  display: none;
+}
+

@@ -36,7 +36,7 @@ function showLanding(){
   app.innerHTML = screens.landing;
   $$('[data-lp="start"]').forEach(function(button){
     button.textContent=signed?'프로젝트로 돌아가기':has?'이 브라우저에 저장한 작업 열기':'이 브라우저에서 시작하기';
-    if(!configured)button.classList.add('pri');
+    if(!configured||signed)button.classList.add('pri');
   });
   $$('[data-lp="google"]').forEach(function(button){button.hidden=!configured||signed});
   $$('[data-lp="switch"]').forEach(function(button){button.hidden=!signed});
