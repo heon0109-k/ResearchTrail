@@ -198,7 +198,7 @@ function renderCards(){
   var W=LABELW+(b-a)*px+CW+32;
   var bands=bandList(S.bands);
   var y=AXISH;L.pos={};L.bandInfo=[];
-  var bandsHtml='',cardsHtml='';
+  var bandsHtml='',cardsHtml='',bandRows=[];
   bands.forEach(function(bd,bi){
     var items=S.papers.filter(function(p){return p.date&&visible(p)&&(bd.id==='*'||p.tag===bd.id)}).sort(function(m,n){return dnum(m.date)-dnum(n.date)});
     var ends=[];
@@ -218,7 +218,16 @@ function renderCards(){
         else{step=Math.min(ch+GAP+70,(h-pad*2-ch)/(rows-1));off=(h-(step*(rows-1)+ch))/2}
       }
     }
-    items.forEach(function(p){L.pos[p.id]={x:p._x,y:y+off+p._row*step,w:cw,h:ch}});
+    bandRows.push({bd:bd,bi:bi,items:items,h:h,step:step,off:off});
+  });
+  /* 태그 줄이 여러 개이고 화면보다 짧으면, 남는 높이를 줄마다 나눠 화면을 채우고 카드는 줄 가운데에 둔다 (큰 화면에서 아래가 비지 않게) */
+  if(bandRows.length>1&&S.zoom!=='all'){
+    var used=bandRows.reduce(function(s,r){return s+r.h},0),room=fitViewport.height-AXISH-8-used;
+    if(room>0){var add=Math.floor(room/bandRows.length);bandRows.forEach(function(r){r.h+=add;r.off+=Math.floor(add/2)})}
+  }
+  bandRows.forEach(function(row){
+    var bd=row.bd,bi=row.bi,h=row.h,step=row.step,off=row.off;
+    row.items.forEach(function(p){L.pos[p.id]={x:p._x,y:y+off+p._row*step,w:cw,h:ch}});
     L.bandInfo.push({band:bd,y:y,h:h});
     var label=bd.name?'<div class="blabel" style="--c:'+bd.color+'"><i></i><span>'+esc(bd.name)+'</span></div>':'';
     bandsHtml+='<div class="band'+(bi%2?' alt':'')+(bi===bands.length-1?' last-band':'')+'" style="top:'+y+'px;height:'+h+'px;width:'+W+'px;--bc:'+bd.color+'">'+label+'</div>';
@@ -360,6 +369,19 @@ function lblSvg(mx,my,txt){
   var lw=Math.min(320,txt.length*12+22);
   return '<g class="lbl"><rect x="'+(mx-lw/2)+'" y="'+(my-27)+'" width="'+lw+'" height="22" rx="8"/><text x="'+mx+'" y="'+(my-11)+'" text-anchor="middle">'+esc(txt)+'</text></g>';
 }
+/* 연결 이유 말풍선: 앱 공통 툴팁처럼 글자 길이에 맞춰 자연스럽게 줄을 바꾸는 상자 */
+function lkTipShow(g,ev){
+  var t=document.getElementById('lkTip');
+  if(!t){t=document.createElement('div');t.id='lkTip';t.className='lk-tip';t.setAttribute('role','tooltip');document.body.appendChild(t)}
+  /* 마우스를 올린 자리 바로 위에 띄운다 (긴 선은 가운데 점이 화면 밖일 수 있어서) */
+  var r=ev&&typeof ev.clientX==='number'?{left:ev.clientX,top:ev.clientY,bottom:ev.clientY,width:0}:g.getBoundingClientRect();
+  t.textContent=g.dataset.t||'연결';t.hidden=false;t.classList.remove('below');
+  var w=t.offsetWidth,h=t.offsetHeight,left=Math.round(Math.min(Math.max(8,r.left+r.width/2-w/2),window.innerWidth-w-8)),top=Math.round(r.top-h-10);
+  if(top<8){top=Math.round(r.bottom+10);t.classList.add('below')}
+  t.style.left=left+'px';t.style.top=top+'px';
+}
+function lkTipHide(){var t=document.getElementById('lkTip');if(t)t.hidden=true}
+if(typeof window!=='undefined'&&window.addEventListener)['scroll','mousedown','keydown','blur'].forEach(function(ev){window.addEventListener(ev,lkTipHide,true)});
 function wireScroller(){
   var sc=$('#scroller');
   sc.addEventListener('wheel',function(e){
@@ -393,7 +415,8 @@ function wireScroller(){
   });
   sc.addEventListener('mouseover',function(e){
     var g=e.target.closest&&e.target.closest('.lk');var h=$('#hov');if(!h)return;
-    h.innerHTML=g?lblSvg(+g.dataset.mx,+g.dataset.my,g.dataset.t):'';
+    h.innerHTML='';
+    if(g)lkTipShow(g,e);else lkTipHide();
   });
   sc.addEventListener('keydown',function(e){
     var c=e.target.closest&&e.target.closest('.card');
@@ -512,3 +535,5 @@ function wireMinimap(){
   mm.addEventListener('pointercancel',function(){dragging=false});
   mm.addEventListener('lostpointercapture',function(){dragging=false});
 }
+/* 창 크기가 바뀌면 태그 줄 높이를 다시 맞춘다 */
+if(typeof window!=='undefined'&&window.addEventListener){var TLFIT=0;window.addEventListener('resize',function(){clearTimeout(TLFIT);TLFIT=setTimeout(function(){if(typeof S!=='undefined'&&S&&S.view==='card'&&!S.reader&&document.getElementById('scroller')&&typeof renderCards==='function')renderCards()},150)})}
