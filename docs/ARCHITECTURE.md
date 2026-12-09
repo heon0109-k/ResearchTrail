@@ -186,6 +186,16 @@ SPEC 4.2절, `ontology.yaml`의 `scope.out_of_scope`와 같다.
 web/은 브라우저 시연 진입점이다. AI 요청에는 선택형 로컬 서버를 사용한다. localStorage·IndexedDB 저장을 사용하고 Python policy.py는 기존 실험 러너에서도 재사용한다. Python 프레임워크·DB·배포 방식은 미정이다. 기능 경계와 검사 현황은 [SPEC](SPEC.md) 7.5절과 SPEC 6.2절을 따른다.
 
 
+### 10.1 2026-12-09 구현 현황
+
+10절과 1.2·2.3절의 "서버 미구현, 프레임워크·DB·배포 방식 미정"은 2026-11-08 기준이다. 11월 27일 이후 로그인 모드는 Vercel 정적 빌드와 Supabase(Google 로그인, Postgres, 비공개 PDF Storage, Edge Function `researchtrail`, pgvector 색인)로 구현해 배포했다. 실행·배포 방법과 API는 [README](../README.md) 2절, 스키마와 DB 함수는 `supabase/migrations/`, 서버 코드는 `supabase/functions/`에 있다.
+
+- 2.3절의 `store.py`와 서버 API가 맡기로 했던 저장·확정·재개 조회는 Edge Function과 마이그레이션의 DB 함수가 처리한다. `store.py`는 만들지 않았다.
+- 2.3절의 `parser.py`(LLM 파서)는 만들지 않았다. 다음 할 일 후보는 브라우저의 규칙 기반 제안(`web/js/ai-stub.js`)과 AI 정리(로컬 `web/js/ai-summary.js`, 로그인 모드 `supabase/functions/researchtrail/memo-summary.mjs`)가 만들고, 사용자가 확인해야 저장된다.
+- 브라우저 전용 모드(localStorage·IndexedDB)와 로컬 AI 서버(`scripts/serve_openai.py`)는 그대로 쓴다. 추적 기록과 Evals는 이 로컬 실행 경로 기준이다(8.1절).
+- SPEC 5.1절과 AGENTS.md 5절의 "미정" 문구는 팀 합의 후 갱신한다.
+
+
 ## 11. 브라우저 이력 저장
 
 web/js/helpers.js가 논문별 noteHistory·actionHistory를 기존 저장 객체에 직렬화한다. reader.js는 편집 전 원문과 편집 종료 버전을 기록하고, next-action.js는 요청 당시 원문·최초 후보·확인한 최종값을 각각 보관한다. 확인 저장 실패는 작업과 확인 이력을 함께 되돌린다. 기술 식별자는 모델에 전달하지 않는다. 이는 브라우저 시연의 이력이며 store.py와 과업별 서버 API 구현을 대체하지 않는다.
