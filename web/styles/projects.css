@@ -689,3 +689,39 @@
     width: auto !important;
   }
 }
+
+/* 프로젝트 메뉴 맨 아래: 로그인한 계정 이메일과 로그아웃 (바깥 헤더를 없앤 대신) */
+.project-menu-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.project-menu-email {
+  flex: 1;
+  min-width: 0;
+  color: var(--mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-menu-logout {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.project-menu-logout:hover {
+  background: var(--soft);
+}
+/* 넓은 화면에서는 계정·로그아웃이 사이드바 왼쪽 아래에 있으므로 메뉴에서는 숨긴다 */
+@media (min-width: 861px) {
+  .project-menu-account {
+    display: none;
+  }
+}
