@@ -13,6 +13,8 @@
   font-size: 13px;
 }
 
+/* 바깥 헤더는 숨긴다. 로그인은 시작 페이지, 로그아웃은 프로젝트 메뉴에서 이 버튼들을 눌러 쓴다 */
+.account-page .account-bar { display: none; }
 .account-brand { margin-right: auto; }
 .account-brand i { color: var(--bl); }
 #authIdentity { overflow-wrap: anywhere; }

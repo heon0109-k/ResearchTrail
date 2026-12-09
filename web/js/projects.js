@@ -119,7 +119,35 @@ function projMenuHtml(){
   h+='</div>';
   h+=PJM.newing?'<div class="project-menu-row editing"><input class="project-menu-input" id="pjmNew" maxlength="60" placeholder="새 프로젝트 이름" aria-label="새 프로젝트 이름"></div>':'<button type="button" class="project-menu-new" data-pj-new="1">+ 새 프로젝트</button>';
   if(projAccountMenu?.rename&&r.active)h+='<button type="button" class="project-menu-new" data-pj-records="1">프로젝트 기록</button>';
+  /* 로그인한 계정: 바깥 헤더 대신 프로젝트 메뉴 맨 아래에 계정과 로그아웃을 둔다 */
+  var acct=projAccountParent();
+  if(acct)h+='<div class="project-menu-account">'+(acct.email?'<span class="project-menu-email">'+esc(acct.email)+'</span>':'')+'<button type="button" class="project-menu-logout" data-pj-logout="1">로그아웃</button></div>';
   return h;
+}
+/* 사이드바 왼쪽 아래 계정 칸(마이페이지처럼): 첫 글자 동그라미, 이메일, 로그아웃. 로그인한 계정에서만 보인다 */
+function renderSideAccount(){
+  var box=document.getElementById('sideAccount');if(!box)return;
+  var acct=projAccountParent();
+  if(!acct){box.hidden=true;box.innerHTML='';return}
+  var mail=acct.email||'',first=(mail.trim().charAt(0)||'?').toUpperCase();
+  box.innerHTML='<span class="side-account-avatar" aria-hidden="true">'+esc(first)+'</span>'+
+    '<span class="side-account-email" title="'+esc(mail)+'">'+esc(mail||'로그인한 계정')+'</span>'+
+    '<button type="button" class="side-account-logout" data-side-logout="1">로그아웃</button>';
+  box.hidden=false;
+  if(!box._wired){box._wired=true;box.addEventListener('click',function(e){
+    if(!e.target.closest('[data-side-logout]'))return;
+    var a=projAccountParent();if(a)a.logout.click();
+  })}
+}
+/* 계정 화면(바깥 페이지)의 로그아웃 버튼과 계정 이메일. 같은 출처 iframe 안에서만 찾는다 */
+function projAccountParent(){
+  try{
+    var d=window.parent!==window&&window.parent.document;
+    var out=d&&d.getElementById('authLogout');
+    if(!out||out.hidden)return null;
+    var who=d.getElementById('authIdentity');
+    return {logout:out,email:who&&!who.hidden?String(who.textContent||'').trim():''};
+  }catch(e){return null}
 }
 function projMenuRender(){
   var m=document.getElementById('pjm');if(!m)return;
@@ -156,6 +184,7 @@ function projMenuToggle(){
   var t=$('#tName');if(t)t.setAttribute('aria-expanded','true');
   m.addEventListener('click',function(e){
     var sm=e.target.closest('[data-pj-sample]');
+    if(e.target.closest('[data-pj-logout]')){var acct=projAccountParent();projMenuClose();if(acct)acct.logout.click();return}
     if(sm){projMenuClose();if(projAccountMenu){projAccountMenu.sample();return}if(!S.example){save();if(typeof RET!=='undefined')RET=typeof hasMine==='function'?hasMine():true;loadSample();if(typeof renderAll==='function')renderAll()}return}
     var g=e.target.closest('[data-pj-go]'),mo=e.target.closest('[data-pj-more]'),rn=e.target.closest('[data-pj-rename]'),dl=e.target.closest('[data-pj-del]'),nw=e.target.closest('[data-pj-new]');
     if(mo){PJM.more=PJM.more===mo.dataset.pjMore?null:mo.dataset.pjMore;projMenuRender();return}
